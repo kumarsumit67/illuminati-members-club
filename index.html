@@ -284,6 +284,11 @@ function showUser(user){
 
     document.getElementById('memberStatus').innerText =
       'Membership Status: Pending';
+
+    const plan = localStorage.getItem('selectedMembershipPlan') || 'Not Selected';
+
+    document.getElementById('dashboardPlan').innerText =
+      'Plan: ' + plan;
   }
 }
 
