@@ -275,6 +275,12 @@ function showUser(user){
   if(user){
     document.getElementById('userInfo').innerText =
       'Logged in as: ' + user.email;
+
+    document.getElementById('memberEmail').innerText =
+      'Email: ' + user.email;
+
+    document.getElementById('memberStatus').innerText =
+      'Membership Status: Pending';
   }
 }
 
