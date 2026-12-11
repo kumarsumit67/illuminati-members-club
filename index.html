@@ -103,14 +103,16 @@ function selectPlan(p){document.getElementById('plan').value=p;go('join')}
 function openMeet(type){document.getElementById('interest').value=type==='Online meeting'?'Online meetings':'Offline meetups';go('join')}
 function submitJoin(e){e.preventDefault();let n=document.getElementById('name').value,p=document.getElementById('plan').value;document.getElementById('dashName').textContent='Welcome, '+n;document.getElementById('dashPlan').textContent='Selected plan: '+p+' · Enquiry only';document.getElementById('joinMsg').textContent='Thank you. Your demo enquiry is saved in this page preview; no payment has been taken.';go('dashboard')}
 function dashTab(id,btn){document.querySelectorAll('.dashpanel').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 </script>
-  const SUPABASE_URL = 'https://jhqdqksxvfnzjxkroews.supabase.co';
+const SUPABASE_URL = 'https://jhqdqksxvfnzjxkroews.supabase.co';
 
 const SUPABASE_KEY = 'sb_publishable_-h3IgC1Rkm_hCRk9EXGxDA_W-Grcu9l';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
-);
-</body></html>
+  );
+  
+</body>
+</html>
