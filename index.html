@@ -149,14 +149,20 @@ if(window.supabase && SUPABASE_KEY !== 'PASTE_YOUR_FULL_PUBLISHABLE_KEY_HERE'){
   );
 }
 
-function go(id){
-  document.querySelectorAll('section').forEach(section=>{
+  function go(id){
+  document.querySelectorAll('section').forEach(function(section){
+    section.style.display = 'none';
     section.classList.remove('active');
   });
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
 
+  var page = document.getElementById(id);
+
+  if(page){
+    page.style.display = 'block';
+    page.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  }
 function selectPlan(plan){
   document.getElementById('joinPlan').value = plan;
   go('join');
