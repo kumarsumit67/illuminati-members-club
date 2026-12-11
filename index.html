@@ -123,16 +123,26 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 </section>
 
 <section id="dashboard">
-<h2>MEMBER DASHBOARD</h2>
-<div class="card">
-<h3>Account Information</h3>
-<p id="userInfo">Please login to view your account.</p>
-<button onclick="go('membership')">View Membership Plans</button>
-</div>
-<div class="card">
-<h3>Membership Status</h3>
-<p>Membership activation and payment verification are not connected yet.</p>
-</div>
+  <h2>MEMBER DASHBOARD</h2>
+
+  <div class="card">
+    <h3>MY PROFILE</h3>
+    <p id="userInfo">Please login to view your account.</p>
+    <p id="memberEmail"></p>
+    <p id="memberStatus">Membership Status: Pending</p>
+  </div>
+
+  <div class="card">
+    <h3>MEMBERSHIP DETAILS</h3>
+    <p>Plan: Not Selected</p>
+    <p>Payment Status: Not Paid</p>
+    <p>Account Status: Registered</p>
+  </div>
+
+  <div class="card">
+    <h3>ACCOUNT SETTINGS</h3>
+    <button onclick="logoutMember()">Logout</button>
+  </div>
 </section>
 
 <footer>
