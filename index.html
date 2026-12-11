@@ -182,6 +182,9 @@ if(window.supabase && SUPABASE_KEY !== 'PASTE_YOUR_FULL_PUBLISHABLE_KEY_HERE'){
   }
 function selectPlan(plan){
   document.getElementById('joinPlan').value = plan;
+
+  localStorage.setItem('selectedMembershipPlan', plan);
+
   go('join');
 }
 
