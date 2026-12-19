@@ -274,22 +274,52 @@ async function logoutMember(){
   }
 }
 
-function showUser(user){
-  if(user){
-    document.getElementById('userInfo').innerText =
-      'Logged in as: ' + user.email;
+async function showUser(user){
+  if(!user) return;
 
-    document.getElementById('memberEmail').innerText =
-      'Email: ' + user.email;
+  document.getElementById('userInfo').innerText =
+    'Logged in as: ' + user.email;
 
-    document.getElementById('memberStatus').innerText =
-      'Membership Status: Pending';
+  document.getElementById('memberEmail').innerText =
+    'Email: ' + user.email;
 
-    const plan = localStorage.getItem('selectedMembershipPlan') || 'Not Selected';
+  document.getElementById('memberStatus').innerText =
+    'Membership Status: Active';
 
-    document.getElementById('dashboardPlan').innerText =
-      'Plan: ' + plan;
+  const plan = localStorage.getItem('selectedMembershipPlan') || 'Free';
+
+  document.getElementById('dashboardPlan').innerText =
+    'Plan: ' + plan;
+
+  let balanceEl = document.getElementById('dashboardILT');
+
+  if(!balanceEl){
+    balanceEl = document.createElement('p');
+    balanceEl.id = 'dashboardILT';
+    document.getElementById('dashboardPlan')
+      .insertAdjacentElement('afterend', balanceEl);
   }
+
+  balanceEl.innerText = 'ILT Balance: Loading...';
+
+  const {data, error} = await supabaseClient
+    .from('members')
+    .select('ilt_balance')
+    .eq('auth_user_id', user.id)
+    .maybeSingle();
+
+  if(error){
+    balanceEl.innerText = 'ILT Balance: Unable to load';
+    console.error(error);
+    return;
+  }
+
+  if(!data){
+    balanceEl.innerText = 'Member profile not found';
+    return;
+  }
+
+  balanceEl.innerText = 'ILT Balance: ' + data.ilt_balance + ' ILT';
 }
 
 async function checkSession(){
