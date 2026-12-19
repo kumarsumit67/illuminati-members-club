@@ -1,26 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ILLUMINATI MEMBERS CLUB</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif}
 header{background:#111;border-bottom:1px solid #c9a227;padding:16px;text-align:center}
 .logo{color:#d4af37;font-size:25px;font-weight:bold;letter-spacing:3px}
 nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#151515}
-button{background:#d4af37;color:#000;border:0;padding:11px 17px;border-radius:5px;font-weight:bold;cursor:pointer}
+button{background:#d4af37;color:#000;border:0;padding:11px 17px;border-radius:5px;font-weight:bold;cursor:pointer;margin:4px}
 nav button{background:#222;color:#d4af37;border:1px solid #a88720}
-section{display:none;padding:35px 18px;max-width:950px;margin:auto;
-}
-section.active{
-display:block !important;
-}
-#home{
-display:block;
-}
+section{display:none;padding:35px 18px;max-width:950px;margin:auto}
 section.active{display:block}
 #home{display:block;text-align:center;padding-top:75px;min-height:390px}
 h1,h2,h3{color:#d4af37}
@@ -32,8 +25,10 @@ input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#222;borde
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px}
 .small{font-size:13px;color:#aaa}
+.status{color:#d4af37}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -47,7 +42,7 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 <button onclick="go('meet')">Real Meet</button>
 <button onclick="go('join')">Join Enquiry</button>
 <button onclick="go('login')">Login / Register</button>
-<button onclick="go('dashboard')">Dashboard</button>
+<button onclick="openDashboard()">Dashboard</button>
 </nav>
 
 <section id="home" class="active">
@@ -60,26 +55,32 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 
 <section id="membership">
 <h2>MEMBERSHIP PLANS</h2>
+
 <div class="grid">
+
 <div class="card">
 <h3>MONTHLY</h3>
 <div class="price">₹999</div>
 <p>Monthly membership plan</p>
 <button onclick="selectPlan('Monthly - ₹999')">Choose Plan</button>
 </div>
+
 <div class="card">
 <h3>ANNUAL</h3>
 <div class="price">₹9,999</div>
 <p>Annual membership plan</p>
 <button onclick="selectPlan('Annual - ₹9999')">Choose Plan</button>
 </div>
+
 <div class="card">
 <h3>VIP</h3>
 <div class="price">₹24,999</div>
 <p>VIP membership plan</p>
 <button onclick="selectPlan('VIP - ₹24999')">Choose Plan</button>
 </div>
+
 </div>
+
 <p class="small">Plans are displayed for information. Online payments are not connected yet.</p>
 </section>
 
@@ -94,17 +95,21 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 
 <section id="join">
 <h2>JOIN ENQUIRY</h2>
+
 <div class="card">
 <input id="joinName" placeholder="Your Full Name">
 <input id="joinEmail" type="email" placeholder="Your Email">
 <input id="joinPhone" placeholder="Mobile Number">
+
 <select id="joinPlan">
 <option value="">Select Membership Plan</option>
-<option>Monthly - ₹999</option>
-<option>Annual - ₹9999</option>
-<option>VIP - ₹24999</option>
+<option value="Monthly - ₹999">Monthly - ₹999</option>
+<option value="Annual - ₹9999">Annual - ₹9999</option>
+<option value="VIP - ₹24999">VIP - ₹24999</option>
 </select>
+
 <textarea id="joinMessage" placeholder="Your Message"></textarea>
+
 <button onclick="submitJoin()">Submit Enquiry</button>
 <p id="joinStatus"></p>
 </div>
@@ -112,37 +117,46 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 
 <section id="login">
 <h2>MEMBER LOGIN / REGISTER</h2>
+
 <div class="card">
 <input id="authEmail" type="email" placeholder="Email Address">
 <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)">
+
 <button onclick="registerMember()">Create Account</button>
 <button onclick="loginMember()">Login</button>
 <button onclick="logoutMember()">Logout</button>
-<p id="authStatus"></p>
+
+<p id="authStatus" class="status"></p>
 </div>
 </section>
 
 <section id="dashboard">
-  <h2>MEMBER DASHBOARD</h2>
+<h2>MEMBER DASHBOARD</h2>
 
-  <div class="card">
-    <h3>MY PROFILE</h3>
-    <p id="userInfo">Please login to view your account.</p>
-    <p id="memberEmail"></p>
-    <p id="memberStatus">Membership Status: Pending</p>
-  </div>
+<div class="card">
+<h3>MY PROFILE</h3>
+<p id="userInfo">Please login to view your account.</p>
+<p id="memberEmail"></p>
+<p id="memberStatus">Membership Status: Not Logged In</p>
+</div>
 
-  <div class="card">
-    <h3>MEMBERSHIP DETAILS</h3>
-    <p id="dashboardPlan">Plan: Not Selected</p>
-    <p>Payment Status: Not Paid</p>
-    <p>Account Status: Registered</p>
-  </div>
+<div class="card">
+<h3>MEMBERSHIP DETAILS</h3>
+<p id="dashboardPlan">Plan: Not Available</p>
+<p id="dashboardSelectedPlan"></p>
+<p>Payment Status: Not Paid</p>
+<p>Account Status: Registered</p>
+</div>
 
-  <div class="card">
-    <h3>ACCOUNT SETTINGS</h3>
-    <button onclick="logoutMember()">Logout</button>
-  </div>
+<div class="card">
+<h3>ILT TOKEN BALANCE</h3>
+<p id="dashboardILT">Please login to view your ILT Balance.</p>
+</div>
+
+<div class="card">
+<h3>ACCOUNT SETTINGS</h3>
+<button onclick="logoutMember()">Logout</button>
+</div>
 </section>
 
 <footer>
@@ -153,194 +167,326 @@ footer{text-align:center;padding:25px;background:#111;color:#999;margin-top:35px
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+// SUPABASE CONNECTION
+
 const SUPABASE_URL = 'https://jhqdqksxvfnzjxkroews.supabase.co';
 
 const SUPABASE_KEY = 'sb_publishable_-h3IgC1Rkm_hCRk9EXGxDA_W-Grcu9l';
 
 let supabaseClient = null;
 
-if(window.supabase && SUPABASE_KEY !== 'PASTE_YOUR_FULL_PUBLISHABLE_KEY_HERE'){
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+if(window.supabase){
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 }
 
-  function go(id){
-  document.querySelectorAll('section').forEach(function(section){
-    section.style.display = 'none';
-    section.classList.remove('active');
-  });
 
-  var page = document.getElementById(id);
+// PAGE NAVIGATION
 
-  if(page){
-    page.style.display = 'block';
-    page.classList.add('active');
-    window.scrollTo(0,0);
-  }
-  }
+function go(id){
+    document.querySelectorAll('section').forEach(function(section){
+        section.style.display = 'none';
+        section.classList.remove('active');
+    });
+
+    const page = document.getElementById(id);
+
+    if(page){
+        page.style.display = 'block';
+        page.classList.add('active');
+        window.scrollTo(0,0);
+    }
+}
+
+
+// DASHBOARD BUTTON
+
+async function openDashboard(){
+    if(!supabaseClient){
+        go('login');
+        return;
+    }
+
+    const {data,error} = await supabaseClient.auth.getSession();
+
+    if(error || !data.session){
+        document.getElementById('authStatus').innerText =
+            'Please login first.';
+        go('login');
+        return;
+    }
+
+    await showUser(data.session.user);
+    go('dashboard');
+}
+
+
+// MEMBERSHIP PLAN
+
 function selectPlan(plan){
-  document.getElementById('joinPlan').value = plan;
+    document.getElementById('joinPlan').value = plan;
 
-  localStorage.setItem('selectedMembershipPlan', plan);
+    localStorage.setItem('selectedMembershipPlan',plan);
 
-  go('join');
+    go('join');
 }
+
+
+// JOIN ENQUIRY
 
 function submitJoin(){
-  const name = document.getElementById('joinName').value.trim();
-  const email = document.getElementById('joinEmail').value.trim();
-  const phone = document.getElementById('joinPhone').value.trim();
-  const plan = document.getElementById('joinPlan').value;
+    const name = document.getElementById('joinName').value.trim();
+    const email = document.getElementById('joinEmail').value.trim();
+    const phone = document.getElementById('joinPhone').value.trim();
+    const plan = document.getElementById('joinPlan').value;
 
-  if(!name || !email || !phone || !plan){
+    if(!name || !email || !phone || !plan){
+        document.getElementById('joinStatus').innerText =
+            'Please fill all required details.';
+        return;
+    }
+
     document.getElementById('joinStatus').innerText =
-      'Please fill all required details.';
-    return;
-  }
-
-  document.getElementById('joinStatus').innerText =
-    'Thank you! Your enquiry has been noted on this page. Backend saving is not connected yet.';
+        'Thank you! Your enquiry has been noted. Backend saving is not connected yet.';
 }
+
+
+// REGISTER MEMBER
 
 async function registerMember(){
-  if(!supabaseClient){
-    document.getElementById('authStatus').innerText =
-      'Please add your Supabase Publishable Key first.';
-    return;
-  }
-
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
-
-  if(!email || password.length < 6){
-    document.getElementById('authStatus').innerText =
-      'Enter a valid email and password of at least 6 characters.';
-    return;
-  }
-
-  const {data,error} = await supabaseClient.auth.signUp({
-    email:email,
-    password:password,
-    options:{
-      emailRedirectTo:window.location.origin + window.location.pathname
+    if(!supabaseClient){
+        document.getElementById('authStatus').innerText =
+            'Supabase connection not available.';
+        return;
     }
-  });
 
-  if(error){
-    document.getElementById('authStatus').innerText = error.message;
-  }else{
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+
+    if(!email || password.length < 6){
+        document.getElementById('authStatus').innerText =
+            'Enter a valid email and password of at least 6 characters.';
+        return;
+    }
+
     document.getElementById('authStatus').innerText =
-      'Registration submitted. Check your email for confirmation.';
-  }
+        'Creating account...';
+
+    const {data,error} = await supabaseClient.auth.signUp({
+        email:email,
+        password:password,
+        options:{
+            emailRedirectTo:window.location.origin + window.location.pathname
+        }
+    });
+
+    if(error){
+        document.getElementById('authStatus').innerText =
+            error.message;
+    }else{
+        document.getElementById('authStatus').innerText =
+            'Registration submitted. Check your email for confirmation.';
+    }
 }
+
+
+// LOGIN MEMBER
 
 async function loginMember(){
-  if(!supabaseClient){
+    if(!supabaseClient){
+        document.getElementById('authStatus').innerText =
+            'Supabase connection not available.';
+        return;
+    }
+
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+
+    if(!email || !password){
+        document.getElementById('authStatus').innerText =
+            'Please enter your email and password.';
+        return;
+    }
+
     document.getElementById('authStatus').innerText =
-      'Please add your Supabase Publishable Key first.';
-    return;
-  }
+        'Logging in...';
 
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
+    const {data,error} = await supabaseClient.auth.signInWithPassword({
+        email:email,
+        password:password
+    });
 
-  const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email:email,
-    password:password
-  });
+    if(error){
+        document.getElementById('authStatus').innerText =
+            error.message;
+    }else{
+        document.getElementById('authStatus').innerText =
+            'Login successful!';
 
-  if(error){
-    document.getElementById('authStatus').innerText = error.message;
-  }else{
-    document.getElementById('authStatus').innerText = 'Login successful!';
-    showUser(data.user);
-    go('dashboard');
-  }
+        await showUser(data.user);
+        go('dashboard');
+    }
 }
+
+
+// LOGOUT MEMBER
 
 async function logoutMember(){
-  if(!supabaseClient) return;
+    if(!supabaseClient){
+        go('login');
+        return;
+    }
 
-  const {error} = await supabaseClient.auth.signOut();
+    document.getElementById('authStatus').innerText =
+        'Logging out...';
 
-  if(error){
-    document.getElementById('authStatus').innerText = error.message;
-  }else{
-    document.getElementById('authStatus').innerText = 'Logged out.';
-    document.getElementById('userInfo').innerText =
-      'Please login to view your account.';
-  }
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+        document.getElementById('authStatus').innerText =
+            error.message;
+        return;
+    }
+
+    resetDashboard();
+
+    document.getElementById('authStatus').innerText =
+        'Logged out successfully.';
+
+    go('login');
 }
+
+
+// RESET DASHBOARD
+
+function resetDashboard(){
+    document.getElementById('userInfo').innerText =
+        'Please login to view your account.';
+
+    document.getElementById('memberEmail').innerText = '';
+
+    document.getElementById('memberStatus').innerText =
+        'Membership Status: Not Logged In';
+
+    document.getElementById('dashboardPlan').innerText =
+        'Plan: Not Available';
+
+    document.getElementById('dashboardSelectedPlan').innerText = '';
+
+    document.getElementById('dashboardILT').innerText =
+        'Please login to view your ILT Balance.';
+}
+
+
+// LOAD USER PROFILE AND ILT BALANCE
 
 async function showUser(user){
-  if(!user) return;
+    if(!user || !supabaseClient) return;
 
-  document.getElementById('userInfo').innerText =
-    'Logged in as: ' + user.email;
+    document.getElementById('userInfo').innerText =
+        'Logged in as: ' + user.email;
 
-  document.getElementById('memberEmail').innerText =
-    'Email: ' + user.email;
+    document.getElementById('memberEmail').innerText =
+        'Email: ' + user.email;
 
-  document.getElementById('memberStatus').innerText =
-    'Membership Status: Active';
+    document.getElementById('memberStatus').innerText =
+        'Membership Status: Loading...';
 
-  const plan = localStorage.getItem('selectedMembershipPlan') || 'Free';
+    document.getElementById('dashboardPlan').innerText =
+        'Plan: Loading...';
 
-  document.getElementById('dashboardPlan').innerText =
-    'Plan: ' + plan;
+    document.getElementById('dashboardILT').innerText =
+        'Loading ILT Balance...';
 
-  let balanceEl = document.getElementById('dashboardILT');
+    const selectedPlan =
+        localStorage.getItem('selectedMembershipPlan');
 
-  if(!balanceEl){
-    balanceEl = document.createElement('p');
-    balanceEl.id = 'dashboardILT';
-    document.getElementById('dashboardPlan')
-      .insertAdjacentElement('afterend', balanceEl);
-  }
+    document.getElementById('dashboardSelectedPlan').innerText =
+        selectedPlan ? 'Selected plan (not activated): ' + selectedPlan : '';
 
-  balanceEl.innerText = 'Error: ' + error.message;
+    const {data,error} = await supabaseClient
+        .from('members')
+        .select('membership_plan, ilt_balance')
+        .eq('auth_user_id',user.id)
+        .maybeSingle();
 
-  const {data, error} = await supabaseClient
-    .from('members')
-    .select('ilt_balance')
-    .eq('auth_user_id', user.id)
-    .maybeSingle();
+    if(error){
+        document.getElementById('dashboardPlan').innerText =
+            'Plan: Unable to load';
 
-  if(error){
-    balanceEl.innerText = 'ILT Balance: Unable to load';
-    console.error(error);
-    return;
-  }
+        document.getElementById('dashboardILT').innerText =
+            'Error loading ILT Balance: ' + error.message;
 
-  if(!data){
-    balanceEl.innerText = 'Member profile not found';
-    return;
-  }
+        document.getElementById('memberStatus').innerText =
+            'Membership Status: Profile loading error';
 
-  balanceEl.innerText = 'ILT Balance: ' + data.ilt_balance + ' ILT';
+        console.error('Member profile error:',error);
+        return;
+    }
+
+    if(!data){
+        document.getElementById('dashboardPlan').innerText =
+            'Plan: Profile Not Found';
+
+        document.getElementById('dashboardILT').innerText =
+            'Member profile not found in database.';
+
+        document.getElementById('memberStatus').innerText =
+            'Membership Status: Profile Not Found';
+
+        return;
+    }
+
+    const memberPlan = data.membership_plan || 'Free';
+
+    document.getElementById('dashboardPlan').innerText =
+        'Plan: ' + memberPlan;
+
+    document.getElementById('memberStatus').innerText =
+        'Membership Status: ' + memberPlan;
+
+    document.getElementById('dashboardILT').innerText =
+        'ILT Balance: ' + data.ilt_balance + ' ILT';
 }
+
+
+// CHECK EXISTING LOGIN SESSION
 
 async function checkSession(){
-  if(!supabaseClient) return;
+    if(!supabaseClient) return;
 
-  const {data,error} = await supabaseClient.auth.getSession();
+    const {data,error} = await supabaseClient.auth.getSession();
 
-  if(!error && data.session){
-    showUser(data.session.user);
-  }
+    if(error){
+        console.error('Session error:',error);
+        return;
+    }
+
+    if(data.session){
+        await showUser(data.session.user);
+    }
 }
+
+
+// AUTHENTICATION STATE LISTENER
 
 if(supabaseClient){
-  supabaseClient.auth.onAuthStateChange((event,session)=>{
-    if(session){
-      showUser(session.user);
-    }
-  });
 
-  checkSession();
+    supabaseClient.auth.onAuthStateChange((event,session)=>{
+
+        if(event === 'SIGNED_OUT'){
+            resetDashboard();
+        }else if(session){
+            showUser(session.user);
+        }
+
+    });
+
+    checkSession();
 }
 </script>
+
 </body>
 </html>
