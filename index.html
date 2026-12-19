@@ -300,7 +300,7 @@ async function showUser(user){
       .insertAdjacentElement('afterend', balanceEl);
   }
 
-  balanceEl.innerText = 'ILT Balance: Loading...';
+  balanceEl.innerText = 'Error: ' + error.message;
 
   const {data, error} = await supabaseClient
     .from('members')
